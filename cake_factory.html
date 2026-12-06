@@ -1,0 +1,2079 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAKE FACTORY — Авторские торты на заказ в Минске | Собери торт на конвейере</title>
+  <meta name="description" content="Авторские домашние торты на заказ в Минске из натурального бельгийского шоколада и крем-чиза от 65 BYN/кг. Соберите свой торт на интерактивном конвейере за 30 секунд!" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Rubik, Nunito, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Nunito:wght@600;700;800;900&family=Rubik:wght@700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bakeryPink: '#F8B4CD',
+            bakeryPinkLight: '#FDE2EC',
+            bakeryPinkDeep: '#E68AAE',
+            machineCyan: '#8CD3E8',
+            machineCyanDark: '#5BB2CE',
+            machineOutline: '#2B3A4A',
+            beltDark: '#3C4148',
+            btnCream: '#FFF0B8',
+            btnCreamBorder: '#D4943A',
+            limeArrow: '#8CE043',
+            limeArrowDark: '#64B324',
+            starBlue: '#56C3F2',
+            binPurple: '#9D8CE8',
+          },
+          fontFamily: {
+            display: ['Rubik', 'sans-serif'],
+            sans: ['Nunito', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --outline: #2B3A4A;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      color: #2B3A4A;
+      background-color: #FFF9FB;
+      overflow-x: hidden;
+    }
+
+    /* Пастельно-розовая стена кондитерской с силуэтами многоярусных тортов */
+    .bakery-wall-bg {
+      background-color: #F8B4CD;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.25) 0%, transparent 45%),
+        url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23E389AC' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' opacity='0.45'%3E%3Crect x='45' y='110' width='90' height='34' rx='6'/%3E%3Crect x='60' y='80' width='60' height='30' rx='5'/%3E%3Crect x='74' y='56' width='32' height='24' rx='4'/%3E%3Cline x1='90' y1='42' x2='90' y2='56'/%3E%3Ccircle cx='90' cy='38' r='3.5'/%3E%3Cpath d='M45 122 Q56 130 67 122 T90 122 T112 122 T135 122'/%3E%3Cpath d='M60 92 Q70 99 80 92 T100 92 T120 92'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: auto, 180px 180px;
+    }
+
+    /* Классический бело-голубой шахматный пол пекарни */
+    .bakery-checkered-floor {
+      background-color: #F4F7FC;
+      background-image:
+        linear-gradient(45deg, #B8C6E3 25%, transparent 25%),
+        linear-gradient(-45deg, #B8C6E3 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #B8C6E3 75%),
+        linear-gradient(-45deg, transparent 75%, #B8C6E3 75%);
+      background-size: 48px 48px;
+      background-position: 0 0, 0 24px, 24px -24px, -24px 0;
+    }
+
+    /* Фирменная игровая обводка и 3D-тень корпусов */
+    .game-box {
+      border: 2.5px solid #2B3A4A;
+      box-shadow: 0 5px 0 #2B3A4A;
+    }
+
+    .game-box-sm {
+      border: 2px solid #2B3A4A;
+      box-shadow: 0 3px 0 #2B3A4A;
+    }
+
+    /* Тактильные кремово-жёлтые кнопки в стиле Comfy Cakes */
+    .tactile-btn {
+      background: linear-gradient(180deg, #FFF7D6 0%, #FFE694 100%);
+      border: 2.5px solid #2B3A4A;
+      box-shadow: inset 0 -3px 0 #D4943A, 0 3px 0 #2B3A4A;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+    }
+    .tactile-btn:hover {
+      filter: brightness(1.03);
+      transform: translateY(-1px);
+    }
+    .tactile-btn:active {
+      transform: translateY(2px);
+      box-shadow: inset 0 -1px 0 #D4943A, 0 1px 0 #2B3A4A;
+    }
+    .tactile-btn.is-selected {
+      background: linear-gradient(180deg, #B8F57A 0%, #8CE043 100%);
+      box-shadow: inset 0 -3px 0 #5BA31E, 0 3px 0 #2B3A4A;
+    }
+
+    /* Лаймовые кнопки-стрелки движения ленты */
+    .lime-arrow-btn {
+      background: linear-gradient(180deg, #A8F263 0%, #7CD132 100%);
+      border: 2.5px solid #2B3A4A;
+      box-shadow: inset 0 -4px 0 #569E1B, 0 4px 0 #2B3A4A;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .lime-arrow-btn:active {
+      transform: translateY(3px);
+      box-shadow: inset 0 -1px 0 #569E1B, 0 1px 0 #2B3A4A;
+    }
+
+    /* Резиновая конвейерная лента с анимированными сегментами */
+    .conveyor-belt-surface {
+      background-color: #3C4148;
+      background-image: repeating-linear-gradient(
+        90deg,
+        #3C4148 0px,
+        #3C4148 34px,
+        #25292E 34px,
+        #25292E 39px,
+        #535A63 39px,
+        #535A63 42px
+      );
+      background-size: 42px 100%;
+    }
+
+    @keyframes beltMoveRight {
+      from { background-position: 0 0; }
+      to   { background-position: 42px 0; }
+    }
+    @keyframes beltMoveLeft {
+      from { background-position: 42px 0; }
+      to   { background-position: 0 0; }
+    }
+
+    .belt-running-right {
+      animation: beltMoveRight 0.35s linear infinite;
+    }
+    .belt-running-left {
+      animation: beltMoveLeft 0.35s linear infinite;
+    }
+
+    /* Анимация падения ингредиента из дозатора на подложку */
+    @keyframes ingredientBounceDrop {
+      0% {
+        opacity: 0;
+        transform: translateY(-95px) scale(0.85);
+      }
+      65% {
+        opacity: 1;
+        transform: translateY(6px) scale(1.04, 0.94);
+      }
+      85% {
+        transform: translateY(-3px) scale(0.98, 1.02);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-drop {
+      animation: ingredientBounceDrop 0.52s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Стекание глазури */
+    @keyframes glazeStretch {
+      0% {
+        transform: scaleY(0.2);
+        opacity: 0.5;
+      }
+      100% {
+        transform: scaleY(1);
+        opacity: 1;
+      }
+    }
+    .animate-glaze {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: glazeStretch 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Искорки вокруг готового торта */
+    @keyframes sparklePop {
+      0%, 100% { transform: scale(0.4) rotate(0deg); opacity: 0.2; }
+      50%      { transform: scale(1.15) rotate(25deg); opacity: 1; }
+    }
+    .sparkle-star {
+      animation: sparklePop 1.4s ease-in-out infinite;
+    }
+    .sparkle-star:nth-child(2) { animation-delay: 0.35s; }
+    .sparkle-star:nth-child(3) { animation-delay: 0.7s; }
+    .sparkle-star:nth-child(4) { animation-delay: 1.05s; }
+
+    /* Пульсация сопла при выдаче ингредиента */
+    @keyframes nozzleDispense {
+      0%   { transform: translateY(0) scaleY(1); }
+      40%  { transform: translateY(14px) scaleY(1.08); }
+      75%  { transform: translateY(-4px) scaleY(0.96); }
+      100% { transform: translateY(0) scaleY(1); }
+    }
+    .nozzle-firing {
+      animation: nozzleDispense 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Мобильное выдвижение верхнего автомата с потолка */
+    .mobile-overhead-dispenser {
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+    }
+    .mobile-overhead-dispenser.is-retracted {
+      transform: translateY(-120%);
+      opacity: 0;
+    }
+    .mobile-overhead-dispenser.is-extended {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Адаптивная логика Десктоп (>= 860px) vs Мобилка (< 860px) */
+    @media (min-width: 860px) {
+      .desktop-only-flex { display: flex !important; }
+      .desktop-only-grid { display: grid !important; }
+      .mobile-only-block { display: none !important; }
+    }
+    @media (max-width: 859px) {
+      .desktop-only-flex { display: none !important; }
+      .desktop-only-grid { display: none !important; }
+      .mobile-only-block { display: block !important; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-bakeryPinkDeep selection:text-white">
+
+  <!-- Уведомление (Toast вместо alert) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 max-w-sm bg-[#2B3A4A] text-white px-4 py-3.5 rounded-2xl game-box transform translate-y-28 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-3">
+    <span class="w-8 h-8 rounded-xl bg-limeArrow text-[#2B3A4A] font-display font-black flex items-center justify-center shrink-0">✓</span>
+    <div>
+      <p id="toastTitle" class="font-display font-bold text-sm">Готово!</p>
+      <p id="toastDesc" class="text-xs text-slate-200 mt-0.5">Параметры торта обновлены.</p>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       1. ШАПКА САЙТА (HEADER)
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-[2.5px] border-[#2B3A4A]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+      <!-- Бренд -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 rounded-xl bg-bakeryPink border-2 border-[#2B3A4A] shadow-[0_3px_0_#2B3A4A] flex items-center justify-center text-xl group-hover:rotate-6 transition-transform">
+          🎂
+        </div>
+        <div>
+          <div class="font-display font-black text-base sm:text-lg tracking-tight text-[#2B3A4A] leading-none">
+            CAKE FACTORY <span class="text-[#D95384]">• МИНСК</span>
+          </div>
+          <div class="text-[11px] font-bold text-slate-500 mt-0.5">
+            Домашняя кондитерская • Натуральный состав
+          </div>
+        </div>
+      </a>
+
+      <!-- Навигация -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-extrabold text-[#2B3A4A]">
+        <a href="#conveyor-section" class="hover:text-[#D95384] transition-colors">Конвейер торта</a>
+        <a href="#portfolio" class="hover:text-[#D95384] transition-colors">Примеры работ</a>
+        <a href="#fillings" class="hover:text-[#D95384] transition-colors">Начинки и цены</a>
+        <a href="#delivery" class="hover:text-[#D95384] transition-colors">Доставка</a>
+      </nav>
+
+      <!-- Быстрые контакты -->
+      <div class="flex items-center gap-2">
+        <a
+          href="https://t.me/cakefactory_minsk"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 bg-[#56C3F2] hover:bg-[#3DB3E6] text-[#2B3A4A] font-display font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl game-box-sm transition-transform active:translate-y-0.5"
+        >
+          <span>Telegram</span>
+        </a>
+        <a
+          href="viber://chat?number=%2B375295551234"
+          class="inline-flex items-center gap-1.5 bg-[#B59DF5] hover:bg-[#A185F0] text-[#2B3A4A] font-display font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl game-box-sm transition-transform active:translate-y-0.5"
+        >
+          <span>Viber</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. ПЕРВЫЙ ЭКРАН (HERO) — ЧЁТКОЕ КОММЕРЧЕСКОЕ ПОЗИЦИОНИРОВАНИЕ
+       ===================================================================== -->
+  <section class="bg-gradient-to-b from-[#FFF3F8] to-[#FFE4EF] border-b-[2.5px] border-[#2B3A4A] py-8 sm:py-11">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-7">
+        <!-- Текстовый оффер -->
+        <div class="max-w-3xl space-y-4">
+          <div class="inline-flex flex-wrap items-center gap-2 bg-white px-3.5 py-1.5 rounded-full game-box-sm text-xs font-extrabold text-[#2B3A4A]">
+            <span class="w-2.5 h-2.5 rounded-full bg-limeArrow border border-[#2B3A4A]"></span>
+            <span>Реальная кондитерская в Минске • От 65 BYN / кг</span>
+          </div>
+
+          <h1 class="font-display font-black text-2xl sm:text-4xl lg:text-[42px] text-[#2B3A4A] leading-[1.12] tracking-tight">
+            Авторские торты на заказ в Минске —
+            <span class="text-[#D95384] underline decoration-wavy decoration-[#8CE043] underline-offset-4">собери свой торт прямо на конвейере</span>
+          </h1>
+
+          <p class="text-sm sm:text-base lg:text-lg font-semibold text-slate-700 leading-relaxed max-w-2xl">
+            Мы печём настоящие домашние торты на бельгийском шоколаде, сливочном сыре и свежих ягодах. Поиграйте с нашим интерактивным конструктором ниже, чтобы выбрать коржи, начинку, вес и за 30 секунд получить точную стоимость для заказа.
+          </p>
+
+          <!-- Плашки доверия -->
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <span class="inline-flex items-center gap-1.5 bg-white/90 px-3 py-1.5 rounded-xl border-2 border-[#2B3A4A] text-xs font-extrabold">
+              🍫 Натуральный состав
+            </span>
+            <span class="inline-flex items-center gap-1.5 bg-white/90 px-3 py-1.5 rounded-xl border-2 border-[#2B3A4A] text-xs font-extrabold">
+              ⚡ Расчёт цены за 30 сек
+            </span>
+            <span class="inline-flex items-center gap-1.5 bg-white/90 px-3 py-1.5 rounded-xl border-2 border-[#2B3A4A] text-xs font-extrabold">
+              🚕 Доставка по Минску
+            </span>
+          </div>
+        </div>
+
+        <!-- Кнопки быстрого действия -->
+        <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+          <a
+            href="#conveyor-section"
+            class="inline-flex items-center justify-center gap-2 bg-limeArrow hover:bg-[#7AD132] text-[#2B3A4A] font-display font-black text-sm sm:text-base px-6 py-4 rounded-2xl game-box transition-transform active:translate-y-1 text-center"
+          >
+            <span>⚙️ Запустить конвейер</span>
+          </a>
+          <a
+            href="#portfolio"
+            class="inline-flex items-center justify-center gap-2 bg-white hover:bg-[#FFF7D6] text-[#2B3A4A] font-display font-extrabold text-sm px-6 py-3.5 rounded-2xl game-box-sm transition-transform active:translate-y-0.5 text-center"
+          >
+            <span>📸 Смотреть готовые торты</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. ИНТЕРАКТИВНЫЙ КОНВЕЙЕР СБОРКИ ТОРТА (PURBLE PLACE / COMFY CAKES)
+       ===================================================================== -->
+  <section id="conveyor-section" class="bakery-wall-bg border-b-[3px] border-[#2B3A4A] pt-6 pb-0 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+
+      <!-- ВЕРХНЯЯ ПАНЕЛЬ КОНВЕЙЕРА: Монитор заказа слева + Кнопка звука + LED-табло справа -->
+      <div class="flex flex-wrap items-start justify-between gap-4 mb-4 relative z-20">
+
+        <!-- МОНИТОР ЗАКАЗА (стиль левого синего экранчика из Comfy Cakes) -->
+        <div class="bg-[#8CD3E8] p-2 rounded-2xl game-box w-full sm:w-auto sm:min-w-[295px]">
+          <div class="bg-[#1A2938] text-white rounded-xl p-3 border-2 border-[#2B3A4A] shadow-inner">
+            <div class="flex items-center justify-between border-b border-cyan-500/30 pb-1.5 mb-2">
+              <span class="font-mono text-[11px] font-bold tracking-wider text-cyan-300 uppercase">
+                📟 МОНИТОР ЗАКАЗА
+              </span>
+              <span id="monitorStepBadge" class="font-mono text-[11px] bg-cyan-500/20 text-cyan-200 px-2 py-0.5 rounded">
+                ШАГ 1 / 5
+              </span>
+            </div>
+            <ul class="space-y-1 font-mono text-xs">
+              <li class="flex justify-between gap-3">
+                <span class="text-slate-400">1. Корж:</span>
+                <span id="monSponge" class="font-bold text-amber-200 text-right">Круглый ванильный</span>
+              </li>
+              <li class="flex justify-between gap-3">
+                <span class="text-slate-400">2. Крем:</span>
+                <span id="monCream" class="font-bold text-emerald-300 text-right">Фисташка-малина</span>
+              </li>
+              <li class="flex justify-between gap-3">
+                <span class="text-slate-400">3. Глазурь:</span>
+                <span id="monGlaze" class="font-bold text-pink-300 text-right">Клубничный гляссаж</span>
+              </li>
+              <li class="flex justify-between gap-3">
+                <span class="text-slate-400">4. Декор:</span>
+                <span id="monDecor" class="font-bold text-sky-200 text-right">Свежие ягоды</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ЦЕНТРАЛЬНЫЙ ИНДИКАТОР СТАНЦИИ + ЗВУК -->
+        <div class="flex items-center gap-2.5 mx-auto sm:mx-0">
+          <div class="bg-white/95 px-4 py-2 rounded-2xl game-box-sm text-center">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Текущая станция</div>
+            <div id="activeStationTitle" class="font-display font-black text-sm sm:text-base text-[#2B3A4A]">
+              1. Форма и бисквит
+            </div>
+          </div>
+
+          <!-- Переключатель Web Audio звуков -->
+          <button
+            id="soundToggleBtn"
+            type="button"
+            title="Звуковые эффекты конвейера"
+            class="bg-[#FFF0B8] hover:bg-[#FFE380] text-[#2B3A4A] px-3.5 py-2.5 rounded-2xl game-box-sm font-display font-extrabold text-xs flex items-center gap-1.5 cursor-pointer"
+          >
+            <span id="soundIcon" class="text-base">🔊</span>
+            <span class="hidden sm:inline" id="soundLabel">Звук ВКЛ</span>
+          </button>
+        </div>
+
+        <!-- ПРАВОЕ LED-ТАБЛО ВЕСА И ЦЕНЫ -->
+        <div class="bg-[#8CD3E8] p-2 rounded-2xl game-box w-full sm:w-auto sm:min-w-[240px]">
+          <div class="bg-[#15222E] rounded-xl p-3 border-2 border-[#2B3A4A] flex items-center justify-between gap-4">
+            <div>
+              <div class="font-mono text-[10px] text-cyan-300 uppercase">Вес торта</div>
+              <div class="font-mono font-extrabold text-xl text-limeArrow leading-tight">
+                <span id="ledWeight">2.0</span> <span class="text-xs text-white">кг</span>
+              </div>
+            </div>
+            <div class="h-8 w-[2px] bg-slate-700"></div>
+            <div class="text-right">
+              <div class="font-mono text-[10px] text-amber-300 uppercase">Итого к заказу</div>
+              <div class="font-mono font-extrabold text-2xl text-[#FFE680] leading-tight">
+                <span id="ledPrice">140</span> <span class="text-xs text-white">BYN</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================================================================
+           СЦЕНА КОНВЕЙЕРА (АВТОМАТЫ СВЕРХУ + ДВИЖУЩИЙСЯ ТОРТ + ЛЕНТА)
+           =================================================================== -->
+      <div class="relative pt-2 select-none">
+
+        <!-- ДЕСКТОП: 4 ВЕРХНИХ ПОЛОСАТЫХ ДОЗАТОРА + ФЛАЖОК ФИНИША (>= 860px) -->
+        <div class="desktop-only-grid grid-cols-5 gap-2 items-end px-4 mb-1 relative z-10">
+          <!-- Дозатор 1: Форма и бисквит -->
+          <div id="deskDisp0" class="flex flex-col items-center transition-transform duration-300">
+            <div class="w-4 h-6 bg-[#5BB2CE] border-x-2 border-[#2B3A4A]"></div>
+            <div class="w-28 h-14 rounded-t-2xl bg-gradient-to-r from-[#56C3F2] via-[#AEE8FF] to-[#56C3F2] border-[2.5px] border-[#2B3A4A] flex flex-col items-center justify-center shadow-md">
+              <span class="font-display font-black text-[11px] uppercase text-[#2B3A4A]">1. Корж</span>
+              <div class="w-20 h-2.5 rounded-full bg-[#FFE680] border border-[#2B3A4A] mt-1"></div>
+            </div>
+            <div class="w-12 h-4 bg-[#2B3A4A] rounded-b-lg"></div>
+          </div>
+
+          <!-- Дозатор 2: Крем и начинка -->
+          <div id="deskDisp1" class="flex flex-col items-center transition-transform duration-300">
+            <div class="w-4 h-6 bg-[#9D8CE8] border-x-2 border-[#2B3A4A]"></div>
+            <div class="w-28 h-14 rounded-t-2xl bg-gradient-to-r from-[#A589F5] via-[#E1D6FF] to-[#A589F5] border-[2.5px] border-[#2B3A4A] flex flex-col items-center justify-center shadow-md">
+              <span class="font-display font-black text-[11px] uppercase text-[#2B3A4A]">2. Крем</span>
+              <div class="flex gap-1.5 mt-1">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#759B3B] border border-[#2B3A4A]"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#D9822B] border border-[#2B3A4A]"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#E86F1C] border border-[#2B3A4A]"></span>
+              </div>
+            </div>
+            <div class="w-10 h-5 bg-[#F25C93] border-2 border-[#2B3A4A] rounded-b-xl"></div>
+          </div>
+
+          <!-- Дозатор 3: Глазурь и покрытие -->
+          <div id="deskDisp2" class="flex flex-col items-center transition-transform duration-300">
+            <div class="w-4 h-6 bg-[#F25C93] border-x-2 border-[#2B3A4A]"></div>
+            <div class="w-28 h-14 rounded-t-2xl bg-gradient-to-r from-[#FF75A8] via-[#FFD1E3] to-[#FF75A8] border-[2.5px] border-[#2B3A4A] flex flex-col items-center justify-center shadow-md">
+              <span class="font-display font-black text-[11px] uppercase text-[#2B3A4A]">3. Глазурь</span>
+              <div class="w-16 h-2 bg-white/80 rounded-full mt-1"></div>
+            </div>
+            <!-- Полосатое кондитерское сопло -->
+            <div class="w-11 h-6 bg-[repeating-linear-gradient(45deg,#F25C93,#F25C93_5px,#FFF_5px,#FFF_10px)] border-2 border-[#2B3A4A] rounded-b-2xl"></div>
+          </div>
+
+          <!-- Дозатор 4: Декор и вес -->
+          <div id="deskDisp3" class="flex flex-col items-center transition-transform duration-300">
+            <div class="w-4 h-6 bg-[#F5B82E] border-x-2 border-[#2B3A4A]"></div>
+            <div class="w-28 h-14 rounded-t-2xl bg-gradient-to-r from-[#F5B82E] via-[#FFF0B8] to-[#F5B82E] border-[2.5px] border-[#2B3A4A] flex flex-col items-center justify-center shadow-md">
+              <span class="font-display font-black text-[11px] uppercase text-[#2B3A4A]">4. Декор</span>
+              <span class="text-xs leading-none mt-0.5">🍓 🍫 🕯️</span>
+            </div>
+            <div class="w-14 h-4 bg-[#8CE043] border-2 border-[#2B3A4A] rounded-b-lg"></div>
+          </div>
+
+          <!-- Позиция 5: Финиш на синей звезде -->
+          <div id="deskDisp4" class="flex flex-col items-center justify-end pb-1">
+            <div class="bg-[#56C3F2] px-3 py-1.5 rounded-xl game-box-sm text-center">
+              <span class="font-display font-black text-[11px] uppercase text-[#2B3A4A]">⭐ Готово!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- МОБИЛКА: ОДИН АКТИВНЫЙ АВТОМАТ СВЕРХУ, ВЫЕЗЖАЮЩИЙ С ПОТОЛКА (< 860px) -->
+        <div class="mobile-only-block relative h-24 overflow-hidden mb-1">
+          <div id="mobileOverheadDispenser" class="mobile-overhead-dispenser is-extended flex flex-col items-center mx-auto">
+            <div class="w-5 h-5 bg-[#5BB2CE] border-x-2 border-[#2B3A4A]"></div>
+            <div id="mobileDispenserBody" class="w-44 h-14 rounded-2xl bg-gradient-to-r from-[#56C3F2] via-[#B8ECFF] to-[#56C3F2] border-[2.5px] border-[#2B3A4A] shadow-md flex flex-col items-center justify-center px-3">
+              <span id="mobileDispenserLabel" class="font-display font-black text-xs uppercase text-[#2B3A4A] text-center">
+                Станция 1: Корж
+              </span>
+              <span id="mobileDispenserSub" class="text-[10px] font-bold text-[#2B3A4A]/80">
+                Выберите основу ниже
+              </span>
+            </div>
+            <div class="w-12 h-4 bg-[#2B3A4A] rounded-b-xl"></div>
+          </div>
+        </div>
+
+        <!-- ДОРОЖКА ДВИЖЕНИЯ ТОРТА НА ПОДЛОЖКЕ -->
+        <div class="relative h-[195px] sm:h-[215px] w-full flex items-end">
+          <!-- Каретка с подложкой и SVG-тортом (плавно ездит по X на десктопе, по центру на мобилке) -->
+          <div
+            id="cakeCarriage"
+            class="absolute bottom-0 left-1/2 -translate-x-1/2 transition-all duration-500 ease-out flex flex-col items-center z-20"
+            style="width: 210px;"
+          >
+            <!-- Праздничные искорки вокруг готового торта (видны на шаге 5) -->
+            <div id="finishSparkles" class="hidden absolute inset-0 pointer-events-none">
+              <span class="sparkle-star absolute top-4 left-3 text-xl">✨</span>
+              <span class="sparkle-star absolute top-2 right-4 text-2xl">⭐</span>
+              <span class="sparkle-star absolute bottom-12 left-1 text-lg">✨</span>
+              <span class="sparkle-star absolute bottom-14 right-2 text-xl">💫</span>
+            </div>
+
+            <!-- ДИНАМИЧЕСКИЙ SVG-ТОРТ -->
+            <svg
+              id="conveyorCakeSvg"
+              viewBox="0 0 220 190"
+              class="w-[195px] sm:w-[215px] h-auto overflow-visible drop-shadow-[0_6px_6px_rgba(43,58,74,0.28)]"
+            >
+              <!-- Белая кружевная кондитерская салфетка-подложка -->
+              <g id="cakePlate">
+                <ellipse cx="110" cy="176" rx="88" ry="11" fill="#2B3A4A" />
+                <ellipse cx="110" cy="173" rx="86" ry="10" fill="#FFFFFF" stroke="#2B3A4A" stroke-width="2" />
+                <ellipse cx="110" cy="173" rx="76" ry="7" fill="none" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 3" />
+              </g>
+
+              <!-- СЛОЙ 1: КОРЖ (Форма + вкус) -->
+              <g id="svgLayerSponge"></g>
+
+              <!-- СЛОЙ 2: КРЕМ И НАЧИНКА -->
+              <g id="svgLayerCream"></g>
+
+              <!-- СЛОЙ 3: ВТОРОЙ КОРЖ + ГЛАЗУРЬ / ПОКРЫТИЕ -->
+              <g id="svgLayerGlaze"></g>
+
+              <!-- СЛОЙ 4: ДЕКОР СВЕРХУ -->
+              <g id="svgLayerDecor"></g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- САМА КОНВЕЙЕРНАЯ ЛЕНТА + ПЛАТФОРМА С СИНЕЙ ЗВЕЗДОЙ -->
+        <div class="relative z-20 flex items-stretch">
+          <!-- Левый ролик конвейера -->
+          <div class="w-5 sm:w-7 bg-[#6B7480] border-[2.5px] border-[#2B3A4A] rounded-l-2xl shrink-0"></div>
+
+          <!-- Движущееся резиновое полотно -->
+          <div id="conveyorBelt" class="conveyor-belt-surface flex-1 h-9 sm:h-11 border-y-[2.5px] border-[#2B3A4A] relative overflow-hidden">
+            <div class="absolute inset-x-0 top-0 h-1.5 bg-white/15"></div>
+          </div>
+
+          <!-- Финишная платформа с синей звездой (справа) -->
+          <div
+            id="starFinishPad"
+            title="Финишная платформа"
+            class="w-24 sm:w-36 bg-[#56C3F2] border-[2.5px] border-[#2B3A4A] rounded-r-2xl flex items-center justify-center shrink-0 cursor-pointer hover:bg-[#6DD0FA] transition-colors"
+          >
+            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-[#FFF0B8] drop-shadow-[0_2px_0_#2B3A4A]" viewBox="0 0 24 24" fill="currentColor" stroke="#2B3A4A" stroke-width="1.5">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             ПАНЕЛЬ УПРАВЛЕНИЯ КОНВЕЙЕРОМ (ГОЛУБОЙ МЕТАЛЛИЧЕСКИЙ КОРПУС)
+             =================================================================== -->
+        <div class="bg-gradient-to-b from-[#9CE0F5] to-[#74C4DE] border-x-[2.5px] border-t-[2.5px] border-[#2B3A4A] rounded-t-3xl p-3 sm:p-5 mt-[-2px] shadow-inner relative z-20">
+
+          <!-- ДЕСКТОПНАЯ ПАНЕЛЬ: 4 БЛОКА КНОПОК + КОРЗИНА СБРОСА (>= 860px) -->
+          <div class="desktop-only-grid grid-cols-12 gap-3 items-stretch">
+            <!-- Станция 1 -->
+            <div class="col-span-3 bg-[#5BB2CE]/50 p-2.5 rounded-2xl border-2 border-[#2B3A4A] flex flex-col justify-between">
+              <div class="text-[11px] font-display font-black uppercase text-[#2B3A4A] mb-2 flex items-center justify-between">
+                <span>1. Форма и корж</span>
+                <span class="bg-white/80 px-1.5 py-0.5 rounded text-[10px]">База</span>
+              </div>
+              <div class="space-y-1.5" data-station-controls="0">
+                <button type="button" data-step="0" data-val="round_vanilla" class="tactile-btn is-selected w-full py-2 px-2.5 rounded-xl text-left text-xs font-extrabold flex items-center justify-between cursor-pointer">
+                  <span>🟡 Круглый ванильный</span>
+                </button>
+                <button type="button" data-step="0" data-val="square_choco" class="tactile-btn w-full py-2 px-2.5 rounded-xl text-left text-xs font-extrabold flex items-center justify-between cursor-pointer">
+                  <span>🟫 Квадрат шоколадный</span>
+                </button>
+                <button type="button" data-step="0" data-val="heart_velvet" class="tactile-btn w-full py-2 px-2.5 rounded-xl text-left text-xs font-extrabold flex items-center justify-between cursor-pointer">
+                  <span>❤️ Сердце «Бархат»</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Станция 2 -->
+            <div class="col-span-3 bg-[#5BB2CE]/50 p-2.5 rounded-2xl border-2 border-[#2B3A4A] flex flex-col justify-between">
+              <div class="text-[11px] font-display font-black uppercase text-[#2B3A4A] mb-2 flex items-center justify-between">
+                <span>2. Крем и начинка</span>
+                <span class="bg-white/80 px-1.5 py-0.5 rounded text-[10px]">BYN/кг</span>
+              </div>
+              <div class="space-y-1.5" data-station-controls="1">
+                <button type="button" data-step="1" data-val="pistachio" class="tactile-btn is-selected w-full py-1.5 px-2.5 rounded-xl text-left text-xs font-extrabold flex items-center justify-between cursor-pointer">
+                  <span>💚 Фисташка-малина</span>
+                  <span class="text-[10px] opacity-75">70₽</span>
+                </button>
+                <button type="button" data-step="1" data-val="caramel" class="tactile-btn w-full py-1.5 px-2.5 rounded-xl text-left text-xs font-extrabold flex items-center justify-between cursor-pointer">
+                  <span>🥜 Карамель-арахис</span>
+                  <span class="text-[10px] opacity-75">65₽</span>
+                </button>
+                <button type="button" data-step="1" data-val="mango" class="tactile-btn w-full py-1.5 px-2.5 rounded-xl text-left text-xs font-extrabold flex items-center justify-between cursor-pointer">
+                  <span>🥭 Манго-маракуйя</span>
+                  <span class="text-[10px] opacity-75">68₽</span>
+                </button>
+                <button type="button" data-step="1" data-val="berry" class="tactile-btn w-full py-1.5 px-2.5 rounded-xl text-left text-xs font-extrabold flex items-center justify-between cursor-pointer">
+                  <span>🍓 Ягодный крем-чиз</span>
+                  <span class="text-[10px] opacity-75">65₽</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Станция 3 -->
+            <div class="col-span-2 bg-[#5BB2CE]/50 p-2.5 rounded-2xl border-2 border-[#2B3A4A] flex flex-col justify-between">
+              <div class="text-[11px] font-display font-black uppercase text-[#2B3A4A] mb-2">
+                <span>3. Глазурь</span>
+              </div>
+              <div class="space-y-1.5" data-station-controls="2">
+                <button type="button" data-step="2" data-val="strawberry_glaze" class="tactile-btn is-selected w-full py-1.5 px-2 rounded-xl text-left text-[11px] font-extrabold cursor-pointer">
+                  💗 Клубничный гляссаж
+                </button>
+                <button type="button" data-step="2" data-val="dark_ganache" class="tactile-btn w-full py-1.5 px-2 rounded-xl text-left text-[11px] font-extrabold cursor-pointer">
+                  🍫 Тёмный ганаш
+                </button>
+                <button type="button" data-step="2" data-val="lemon_cream" class="tactile-btn w-full py-1.5 px-2 rounded-xl text-left text-[11px] font-extrabold cursor-pointer">
+                  🍋 Лимонный крем
+                </button>
+                <button type="button" data-step="2" data-val="naked" class="tactile-btn w-full py-1.5 px-2 rounded-xl text-left text-[11px] font-extrabold cursor-pointer">
+                  🍰 Голый торт
+                </button>
+              </div>
+            </div>
+
+            <!-- Станция 4: Декор и вес -->
+            <div class="col-span-3 bg-[#5BB2CE]/50 p-2.5 rounded-2xl border-2 border-[#2B3A4A] flex flex-col justify-between">
+              <div class="text-[11px] font-display font-black uppercase text-[#2B3A4A] mb-1.5">
+                <span>4. Декор и вес</span>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5 mb-2" data-station-controls="3">
+                <button type="button" data-step="3" data-val="berries" class="tactile-btn is-selected py-1.5 px-2 rounded-xl text-[11px] font-extrabold cursor-pointer">
+                  🫐 Ягоды (+15)
+                </button>
+                <button type="button" data-step="3" data-val="spheres" class="tactile-btn py-1.5 px-2 rounded-xl text-[11px] font-extrabold cursor-pointer">
+                  🔮 Сферы (+20)
+                </button>
+                <button type="button" data-step="3" data-val="candles" class="tactile-btn py-1.5 px-2 rounded-xl text-[11px] font-extrabold cursor-pointer">
+                  🕯️ Свечи (+5)
+                </button>
+                <button type="button" data-step="3" data-val="minimal" class="tactile-btn py-1.5 px-2 rounded-xl text-[11px] font-extrabold cursor-pointer">
+                  ✨ Мини (0)
+                </button>
+              </div>
+              <!-- Выбор веса -->
+              <div class="grid grid-cols-4 gap-1">
+                <button type="button" data-weight="1.5" class="weight-btn tactile-btn py-1 rounded-lg text-[11px] font-mono font-extrabold cursor-pointer">1.5кг</button>
+                <button type="button" data-weight="2" class="weight-btn tactile-btn is-selected py-1 rounded-lg text-[11px] font-mono font-extrabold cursor-pointer">2кг</button>
+                <button type="button" data-weight="3" class="weight-btn tactile-btn py-1 rounded-lg text-[11px] font-mono font-extrabold cursor-pointer">3кг</button>
+                <button type="button" data-weight="4" class="weight-btn tactile-btn py-1 rounded-lg text-[11px] font-mono font-extrabold cursor-pointer">4кг</button>
+              </div>
+            </div>
+
+            <!-- Сброс / Финиш справа -->
+            <div class="col-span-1 flex flex-col justify-between gap-2">
+              <button
+                type="button"
+                id="finishCakeBtnDesktop"
+                class="flex-1 bg-limeArrow hover:bg-[#7AD132] border-[2.5px] border-[#2B3A4A] rounded-2xl shadow-[0_3px_0_#2B3A4A] p-1.5 flex flex-col items-center justify-center text-center cursor-pointer transition-transform active:translate-y-0.5"
+              >
+                <span class="text-lg">⭐</span>
+                <span class="font-display font-black text-[10px] uppercase leading-tight mt-0.5">Готово</span>
+              </button>
+
+              <!-- Фиолетовая корзина СБРОС как в Purble Place -->
+              <button
+                type="button"
+                id="resetCakeBtnDesktop"
+                title="Сбросить торт"
+                class="bg-[#9D8CE8] hover:bg-[#8B78E0] border-[2.5px] border-[#2B3A4A] rounded-2xl shadow-[0_3px_0_#2B3A4A] p-2 flex flex-col items-center justify-center cursor-pointer transition-transform active:translate-y-0.5"
+              >
+                <span class="text-base">♻️</span>
+                <span class="font-display font-black text-[9px] uppercase tracking-wider mt-0.5">Сброс</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- МОБИЛЬНЫЙ СЛАЙДЕР СТАНЦИЙ (< 860px) -->
+          <div class="mobile-only-block">
+            <!-- Индикатор шагов -->
+            <div class="flex items-center justify-between gap-1.5 mb-3">
+              <button type="button" data-mob-tab="0" class="mob-step-dot flex-1 py-1.5 rounded-xl font-display font-black text-[11px] border-2 border-[#2B3A4A] bg-limeArrow text-[#2B3A4A]">1. Корж</button>
+              <button type="button" data-mob-tab="1" class="mob-step-dot flex-1 py-1.5 rounded-xl font-display font-black text-[11px] border-2 border-[#2B3A4A] bg-white/80 text-[#2B3A4A]">2. Крем</button>
+              <button type="button" data-mob-tab="2" class="mob-step-dot flex-1 py-1.5 rounded-xl font-display font-black text-[11px] border-2 border-[#2B3A4A] bg-white/80 text-[#2B3A4A]">3. Глазурь</button>
+              <button type="button" data-mob-tab="3" class="mob-step-dot flex-1 py-1.5 rounded-xl font-display font-black text-[11px] border-2 border-[#2B3A4A] bg-white/80 text-[#2B3A4A]">4. Декор</button>
+              <button type="button" data-mob-tab="4" class="mob-step-dot flex-1 py-1.5 rounded-xl font-display font-black text-[11px] border-2 border-[#2B3A4A] bg-[#56C3F2] text-[#2B3A4A]">⭐ Итог</button>
+            </div>
+
+            <!-- Горизонтальный слайдер-трек станций -->
+            <div class="overflow-hidden rounded-2xl border-2 border-[#2B3A4A] bg-[#5BB2CE]/55">
+              <div id="mobileSliderTrack" class="flex transition-transform duration-400 ease-out" style="width: 500%;">
+
+                <!-- Слайд 1: Корж -->
+                <div class="w-1/5 p-3 space-y-2">
+                  <div class="font-display font-black text-xs uppercase text-[#2B3A4A]">Шаг 1: Выберите форму и корж</div>
+                  <div class="grid grid-cols-1 gap-2">
+                    <button type="button" data-step="0" data-val="round_vanilla" class="tactile-btn is-selected py-2.5 px-3 rounded-xl text-left text-xs font-extrabold">🟡 Круглый ванильный бисквит</button>
+                    <button type="button" data-step="0" data-val="square_choco" class="tactile-btn py-2.5 px-3 rounded-xl text-left text-xs font-extrabold">🟫 Квадратный шоколадный</button>
+                    <button type="button" data-step="0" data-val="heart_velvet" class="tactile-btn py-2.5 px-3 rounded-xl text-left text-xs font-extrabold">❤️ Сердце «Красный бархат»</button>
+                  </div>
+                </div>
+
+                <!-- Слайд 2: Крем -->
+                <div class="w-1/5 p-3 space-y-2">
+                  <div class="font-display font-black text-xs uppercase text-[#2B3A4A]">Шаг 2: Крем и начинка</div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <button type="button" data-step="1" data-val="pistachio" class="tactile-btn is-selected py-2.5 px-2.5 rounded-xl text-left text-xs font-extrabold">💚 Фисташка-малина (70₽)</button>
+                    <button type="button" data-step="1" data-val="caramel" class="tactile-btn py-2.5 px-2.5 rounded-xl text-left text-xs font-extrabold">🥜 Карамель-арахис (65₽)</button>
+                    <button type="button" data-step="1" data-val="mango" class="tactile-btn py-2.5 px-2.5 rounded-xl text-left text-xs font-extrabold">🥭 Манго-маракуйя (68₽)</button>
+                    <button type="button" data-step="1" data-val="berry" class="tactile-btn py-2.5 px-2.5 rounded-xl text-left text-xs font-extrabold">🍓 Ягодный крем-чиз (65₽)</button>
+                  </div>
+                </div>
+
+                <!-- Слайд 3: Глазурь -->
+                <div class="w-1/5 p-3 space-y-2">
+                  <div class="font-display font-black text-xs uppercase text-[#2B3A4A]">Шаг 3: Глазурь и покрытие</div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <button type="button" data-step="2" data-val="strawberry_glaze" class="tactile-btn is-selected py-2.5 px-2.5 rounded-xl text-left text-xs font-extrabold">💗 Клубничный гляссаж</button>
+                    <button type="button" data-step="2" data-val="dark_ganache" class="tactile-btn py-2.5 px-2.5 rounded-xl text-left text-xs font-extrabold">🍫 Тёмный ганаш</button>
+                    <button type="button" data-step="2" data-val="lemon_cream" class="tactile-btn py-2.5 px-2.5 rounded-xl text-left text-xs font-extrabold">🍋 Лимонно-ванильный</button>
+                    <button type="button" data-step="2" data-val="naked" class="tactile-btn py-2.5 px-2.5 rounded-xl text-left text-xs font-extrabold">🍰 Голый торт</button>
+                  </div>
+                </div>
+
+                <!-- Слайд 4: Декор и вес -->
+                <div class="w-1/5 p-3 space-y-2">
+                  <div class="font-display font-black text-xs uppercase text-[#2B3A4A]">Шаг 4: Декор и вес торта</div>
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <button type="button" data-step="3" data-val="berries" class="tactile-btn is-selected py-2 px-2.5 rounded-xl text-left text-xs font-extrabold">🫐 Свежие ягоды (+15₽)</button>
+                    <button type="button" data-step="3" data-val="spheres" class="tactile-btn py-2 px-2.5 rounded-xl text-left text-xs font-extrabold">🔮 Шоко-сферы (+20₽)</button>
+                    <button type="button" data-step="3" data-val="candles" class="tactile-btn py-2 px-2.5 rounded-xl text-left text-xs font-extrabold">🕯️ Свечи (+5₽)</button>
+                    <button type="button" data-step="3" data-val="minimal" class="tactile-btn py-2 px-2.5 rounded-xl text-left text-xs font-extrabold">✨ Минимализм (0₽)</button>
+                  </div>
+                  <div class="grid grid-cols-4 gap-1.5 pt-1">
+                    <button type="button" data-weight="1.5" class="weight-btn tactile-btn py-1.5 rounded-xl text-xs font-mono font-extrabold">1.5 кг</button>
+                    <button type="button" data-weight="2" class="weight-btn tactile-btn is-selected py-1.5 rounded-xl text-xs font-mono font-extrabold">2 кг</button>
+                    <button type="button" data-weight="3" class="weight-btn tactile-btn py-1.5 rounded-xl text-xs font-mono font-extrabold">3 кг</button>
+                    <button type="button" data-weight="4" class="weight-btn tactile-btn py-1.5 rounded-xl text-xs font-mono font-extrabold">4 кг</button>
+                  </div>
+                </div>
+
+                <!-- Слайд 5: Финишная карточка заказа -->
+                <div class="w-1/5 p-3 flex flex-col justify-between bg-[#FFF7D6]">
+                  <div>
+                    <div class="font-display font-black text-sm text-[#2B3A4A]">🎉 Ваш торт готов на синей звезде!</div>
+                    <p id="mobileSummaryText" class="text-xs font-bold text-slate-700 mt-1">
+                      Вес: 2.0 кг • Стоимость: 140 BYN
+                    </p>
+                  </div>
+                  <div class="flex gap-2 mt-3">
+                    <a
+                      href="#order-section"
+                      class="flex-1 bg-limeArrow text-[#2B3A4A] font-display font-black text-xs uppercase py-3 px-3 rounded-xl game-box-sm text-center"
+                    >
+                      Оформить в Telegram / Viber
+                    </a>
+                    <button
+                      type="button"
+                      id="resetCakeBtnMobile"
+                      class="bg-[#9D8CE8] text-[#2B3A4A] font-display font-black text-xs px-3 py-3 rounded-xl game-box-sm"
+                    >
+                      ♻️
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- ИТОГОВАЯ ПЛАШКА ФИНИША НА ДЕСКТОПЕ (появляется/подсвечивается на 5-м шаге) -->
+          <div id="desktopFinishBanner" class="desktop-only-flex mt-3 bg-[#FFF7D6] border-2 border-[#2B3A4A] rounded-2xl p-3 items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-[#56C3F2] border-2 border-[#2B3A4A] flex items-center justify-center text-lg">⭐</span>
+              <div>
+                <div class="font-display font-black text-sm text-[#2B3A4A]">
+                  Собрали свой идеальный торт? Отправьте рецепт кондитеру в один клик!
+                </div>
+                <div id="desktopReceiptLine" class="text-xs font-bold text-slate-600">
+                  Круглый ванильный • Фисташка-малина • Клубничный гляссаж • Свежие ягоды • 2.0 кг — 140 BYN
+                </div>
+              </div>
+            </div>
+            <a
+              href="#order-section"
+              class="bg-limeArrow hover:bg-[#7AD132] text-[#2B3A4A] font-display font-black text-xs uppercase tracking-wider px-5 py-3 rounded-xl game-box-sm shrink-0 transition-transform active:translate-y-0.5"
+            >
+              Оформить этот торт в Telegram / Viber →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ШАХМАТНЫЙ ПОЛ ПЕКАРНИ ПОД КОНВЕЙЕРОМ + ЛАЙМОВЫЕ КНОПКИ-СТРЕЛКИ -->
+    <div class="bakery-checkered-floor border-t-[2.5px] border-[#2B3A4A] py-3.5 px-4">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <!-- Педаль управления конвейером (две фирменные зелёные стрелки как в Purble Place) -->
+        <div class="inline-flex items-center gap-2.5 bg-[#B8E6F5] px-3.5 py-2 rounded-2xl game-box-sm mx-auto sm:mx-0">
+          <span class="text-[11px] font-display font-black uppercase text-[#2B3A4A] mr-1">Двигать ленту:</span>
+          <button
+            id="beltPrevBtn"
+            type="button"
+            aria-label="Предыдущая станция"
+            class="lime-arrow-btn w-12 h-9 rounded-full flex items-center justify-center font-display font-black text-lg text-[#2B3A4A] cursor-pointer"
+          >
+            ⬅
+          </button>
+          <button
+            id="beltNextBtn"
+            type="button"
+            aria-label="Следующая станция"
+            class="lime-arrow-btn w-12 h-9 rounded-full flex items-center justify-center font-display font-black text-lg text-[#2B3A4A] cursor-pointer"
+          >
+            ➡
+          </button>
+        </div>
+
+        <div class="text-xs font-extrabold text-[#2B3A4A] bg-white/90 px-3.5 py-1.5 rounded-xl border-2 border-[#2B3A4A] mx-auto sm:mx-0">
+          💡 Нажимайте на кнопки станций или двигайте ленту зелёными стрелками
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. ПРИМЕРЫ НАШИХ РАБОТ (ПОРТФОЛИО С ФИЛЬТРАМИ И ЗАГРУЗКОЙ В КОНВЕЙЕР)
+       ===================================================================== -->
+  <section id="portfolio" class="py-14 sm:py-20 bg-white border-b-[2.5px] border-[#2B3A4A]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-9">
+        <div>
+          <span class="inline-block bg-bakeryPinkLight text-[#B83B6B] font-display font-extrabold text-xs uppercase tracking-wider px-3 py-1 rounded-full border-2 border-[#2B3A4A] mb-2">
+            Живое портфолио • Минск
+          </span>
+          <h2 class="font-display font-black text-2xl sm:text-4xl text-[#2B3A4A]">
+            Примеры наших работ
+          </h2>
+          <p class="text-sm sm:text-base font-semibold text-slate-600 mt-1.5 max-w-xl">
+            Каждый торт готовится индивидуально под ваш праздник. Понравился вариант? Загрузите его вкус в конвейер выше, чтобы пересчитать вес под ваших гостей.
+          </p>
+        </div>
+
+        <!-- Фильтры-табы -->
+        <div id="portfolioFilters" class="flex flex-wrap gap-2">
+          <button type="button" data-filter="all" class="filter-btn tactile-btn is-selected px-4 py-2 rounded-xl font-display font-extrabold text-xs sm:text-sm cursor-pointer">
+            Все торты
+          </button>
+          <button type="button" data-filter="wedding" class="filter-btn tactile-btn px-4 py-2 rounded-xl font-display font-extrabold text-xs sm:text-sm cursor-pointer">
+            Свадебные
+          </button>
+          <button type="button" data-filter="bento" class="filter-btn tactile-btn px-4 py-2 rounded-xl font-display font-extrabold text-xs sm:text-sm cursor-pointer">
+            Бенто
+          </button>
+          <button type="button" data-filter="kids" class="filter-btn tactile-btn px-4 py-2 rounded-xl font-display font-extrabold text-xs sm:text-sm cursor-pointer">
+            Детские
+          </button>
+        </div>
+      </div>
+
+      <!-- Сетка из 6 карточек тортов -->
+      <div id="portfolioGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Карточка 1 -->
+        <article data-category="wedding" class="portfolio-card bg-[#FFF9FB] rounded-3xl game-box overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="relative h-56 bg-bakeryPinkLight border-b-[2.5px] border-[#2B3A4A] overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?auto=format&fit=crop&w=800&q=80"
+                alt="Свадебный ягодный торт с крем-чизом"
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="hidden w-full h-full bg-gradient-to-br from-[#F8B4CD] to-[#FFF0B8] items-center justify-center text-5xl">🎂</div>
+              <span class="absolute top-3 left-3 bg-white px-3 py-1 rounded-full border-2 border-[#2B3A4A] font-display font-extrabold text-xs">
+                Свадебный • 4.0 кг
+              </span>
+              <span class="absolute bottom-3 right-3 bg-limeArrow px-3 py-1 rounded-xl border-2 border-[#2B3A4A] font-mono font-extrabold text-sm">
+                280 BYN
+              </span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-display font-black text-lg text-[#2B3A4A]">Нежность «Фисташка-малина»</h3>
+              <p class="text-xs sm:text-sm font-semibold text-slate-600 mt-1.5">
+                Нежный фисташковый бисквит, малиновое конфи и велюровое покрытие со свежими ягодами и живыми цветами.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <button
+              type="button"
+              data-preset='{"sponge":"round_vanilla","cream":"pistachio","glaze":"strawberry_glaze","decor":"berries","weight":4}'
+              class="load-preset-btn w-full tactile-btn py-2.5 px-4 rounded-xl font-display font-extrabold text-xs uppercase tracking-wide cursor-pointer"
+            >
+              ⚙️ Загрузить этот вкус в конвейер
+            </button>
+          </div>
+        </article>
+
+        <!-- Карточка 2 -->
+        <article data-category="bento" class="portfolio-card bg-[#FFF9FB] rounded-3xl game-box overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="relative h-56 bg-bakeryPinkLight border-b-[2.5px] border-[#2B3A4A] overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80"
+                alt="Шоколадный торт с карамелью и ганашем"
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="hidden w-full h-full bg-gradient-to-br from-[#8CD3E8] to-[#FFF0B8] items-center justify-center text-5xl">🍫</div>
+              <span class="absolute top-3 left-3 bg-white px-3 py-1 rounded-full border-2 border-[#2B3A4A] font-display font-extrabold text-xs">
+                Бенто / Мини • 1.5 кг
+              </span>
+              <span class="absolute bottom-3 right-3 bg-limeArrow px-3 py-1 rounded-xl border-2 border-[#2B3A4A] font-mono font-extrabold text-sm">
+                115 BYN
+              </span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-display font-black text-lg text-[#2B3A4A]">Шоколадный «Сникерс Макси»</h3>
+              <p class="text-xs sm:text-sm font-semibold text-slate-600 mt-1.5">
+                Влажные шоколадные коржи, домашняя солёная карамель с жареным арахисом и глянцевый тёмный ганаш.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <button
+              type="button"
+              data-preset='{"sponge":"square_choco","cream":"caramel","glaze":"dark_ganache","decor":"spheres","weight":1.5}'
+              class="load-preset-btn w-full tactile-btn py-2.5 px-4 rounded-xl font-display font-extrabold text-xs uppercase tracking-wide cursor-pointer"
+            >
+              ⚙️ Загрузить этот вкус в конвейер
+            </button>
+          </div>
+        </article>
+
+        <!-- Карточка 3 -->
+        <article data-category="kids" class="portfolio-card bg-[#FFF9FB] rounded-3xl game-box overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="relative h-56 bg-bakeryPinkLight border-b-[2.5px] border-[#2B3A4A] overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1562777717-dc6984f65a63?auto=format&fit=crop&w=800&q=80"
+                alt="Яркий праздничный торт с ягодами"
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="hidden w-full h-full bg-gradient-to-br from-[#F8B4CD] to-[#8CD3E8] items-center justify-center text-5xl">🍓</div>
+              <span class="absolute top-3 left-3 bg-white px-3 py-1 rounded-full border-2 border-[#2B3A4A] font-display font-extrabold text-xs">
+                Детский • 2.0 кг
+              </span>
+              <span class="absolute bottom-3 right-3 bg-limeArrow px-3 py-1 rounded-xl border-2 border-[#2B3A4A] font-mono font-extrabold text-sm">
+                145 BYN
+              </span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-display font-black text-lg text-[#2B3A4A]">Ягодный праздник с безе</h3>
+              <p class="text-xs sm:text-sm font-semibold text-slate-600 mt-1.5">
+                Воздушный ванильный бисквит, нежный сливочно-ягодный крем-чиз и много свежей голубики с малиной.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <button
+              type="button"
+              data-preset='{"sponge":"round_vanilla","cream":"berry","glaze":"strawberry_glaze","decor":"berries","weight":2}'
+              class="load-preset-btn w-full tactile-btn py-2.5 px-4 rounded-xl font-display font-extrabold text-xs uppercase tracking-wide cursor-pointer"
+            >
+              ⚙️ Загрузить этот вкус в конвейер
+            </button>
+          </div>
+        </article>
+
+        <!-- Карточка 4 -->
+        <article data-category="kids" class="portfolio-card bg-[#FFF9FB] rounded-3xl game-box overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="relative h-56 bg-bakeryPinkLight border-b-[2.5px] border-[#2B3A4A] overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=800&q=80"
+                alt="Торт Манго-маракуйя"
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="hidden w-full h-full bg-gradient-to-br from-[#FFF0B8] to-[#F8B4CD] items-center justify-center text-5xl">🥭</div>
+              <span class="absolute top-3 left-3 bg-white px-3 py-1 rounded-full border-2 border-[#2B3A4A] font-display font-extrabold text-xs">
+                День рождения • 2.0 кг
+              </span>
+              <span class="absolute bottom-3 right-3 bg-limeArrow px-3 py-1 rounded-xl border-2 border-[#2B3A4A] font-mono font-extrabold text-sm">
+                141 BYN
+              </span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-display font-black text-lg text-[#2B3A4A]">Тропический «Манго-маракуйя»</h3>
+              <p class="text-xs sm:text-sm font-semibold text-slate-600 mt-1.5">
+                Сочный ванильный бисквит, яркое фруктовое кули из манго и маракуйи с лёгкой цитрусовой кислинкой.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <button
+              type="button"
+              data-preset='{"sponge":"round_vanilla","cream":"mango","glaze":"lemon_cream","decor":"candles","weight":2}'
+              class="load-preset-btn w-full tactile-btn py-2.5 px-4 rounded-xl font-display font-extrabold text-xs uppercase tracking-wide cursor-pointer"
+            >
+              ⚙️ Загрузить этот вкус в конвейер
+            </button>
+          </div>
+        </article>
+
+        <!-- Карточка 5 -->
+        <article data-category="bento" class="portfolio-card bg-[#FFF9FB] rounded-3xl game-box overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="relative h-56 bg-bakeryPinkLight border-b-[2.5px] border-[#2B3A4A] overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?auto=format&fit=crop&w=800&q=80"
+                alt="Красный бархат в форме сердца"
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="hidden w-full h-full bg-gradient-to-br from-[#F8B4CD] to-[#E68AAE] items-center justify-center text-5xl">❤️</div>
+              <span class="absolute top-3 left-3 bg-white px-3 py-1 rounded-full border-2 border-[#2B3A4A] font-display font-extrabold text-xs">
+                Бенто-сердце • 1.5 кг
+              </span>
+              <span class="absolute bottom-3 right-3 bg-limeArrow px-3 py-1 rounded-xl border-2 border-[#2B3A4A] font-mono font-extrabold text-sm">
+                112 BYN
+              </span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-display font-black text-lg text-[#2B3A4A]">Сердце «Красный бархат»</h3>
+              <p class="text-xs sm:text-sm font-semibold text-slate-600 mt-1.5">
+                Бархатистые алые коржи с лёгким шоколадным послевкусием, сливочный сыр и ягодная прослойка.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <button
+              type="button"
+              data-preset='{"sponge":"heart_velvet","cream":"berry","glaze":"strawberry_glaze","decor":"berries","weight":1.5}'
+              class="load-preset-btn w-full tactile-btn py-2.5 px-4 rounded-xl font-display font-extrabold text-xs uppercase tracking-wide cursor-pointer"
+            >
+              ⚙️ Загрузить этот вкус в конвейер
+            </button>
+          </div>
+        </article>
+
+        <!-- Карточка 6 -->
+        <article data-category="wedding" class="portfolio-card bg-[#FFF9FB] rounded-3xl game-box overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="relative h-56 bg-bakeryPinkLight border-b-[2.5px] border-[#2B3A4A] overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1519340333755-56e9c1d04579?auto=format&fit=crop&w=800&q=80"
+                alt="Голый торт в рустикальном стиле"
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="hidden w-full h-full bg-gradient-to-br from-[#FFF0B8] to-[#8CD3E8] items-center justify-center text-5xl">🍰</div>
+              <span class="absolute top-3 left-3 bg-white px-3 py-1 rounded-full border-2 border-[#2B3A4A] font-display font-extrabold text-xs">
+                Свадебный • 3.0 кг
+              </span>
+              <span class="absolute bottom-3 right-3 bg-limeArrow px-3 py-1 rounded-xl border-2 border-[#2B3A4A] font-mono font-extrabold text-sm">
+                210 BYN
+              </span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-display font-black text-lg text-[#2B3A4A]">Рустик «Карамельный медовик»</h3>
+              <p class="text-xs sm:text-sm font-semibold text-slate-600 mt-1.5">
+                Открытые коржи на гречишном мёде, сметанно-сливочный крем и солёная карамель с сезонными ягодами.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <button
+              type="button"
+              data-preset='{"sponge":"round_vanilla","cream":"caramel","glaze":"naked","decor":"berries","weight":3}'
+              class="load-preset-btn w-full tactile-btn py-2.5 px-4 rounded-xl font-display font-extrabold text-xs uppercase tracking-wide cursor-pointer"
+            >
+              ⚙️ Загрузить этот вкус в конвейер
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. НАЧИНКИ И ЦЕНЫ (РАЗРЕЗЫ И СОСТАВ)
+       ===================================================================== -->
+  <section id="fillings" class="py-14 sm:py-20 bg-[#F4F9FC] border-b-[2.5px] border-[#2B3A4A]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <span class="inline-block bg-[#8CD3E8] text-[#2B3A4A] font-display font-extrabold text-xs uppercase tracking-wider px-3 py-1 rounded-full border-2 border-[#2B3A4A] mb-2">
+          Прайс-лист за 1 кг
+        </span>
+        <h2 class="font-display font-black text-2xl sm:text-4xl text-[#2B3A4A]">
+          Фирменные начинки и цены
+        </h2>
+        <p class="text-sm sm:text-base font-semibold text-slate-600 mt-1.5">
+          Минимальный вес классического торта — 1.5 кг (на 6–8 гостей). В стоимость уже включена упаковка и базовая надпись.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Начинка 1 -->
+        <div class="bg-white rounded-3xl game-box p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-3xl">🍯</span>
+              <span class="bg-[#FFF0B8] px-3 py-1 rounded-xl border-2 border-[#2B3A4A] font-mono font-extrabold text-sm">
+                65 BYN/кг
+              </span>
+            </div>
+            <h3 class="font-display font-black text-lg text-[#2B3A4A]">Медовик карамельный</h3>
+            <p class="text-xs sm:text-sm font-semibold text-slate-600 mt-2 leading-relaxed">
+              Тонкие ароматные коржи на натуральном цветочном мёде, нежный сметанно-сливочный крем-чиз и прослойка домашней солёной карамели.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t-2 border-dashed border-slate-200 text-xs font-extrabold text-[#D95384]">
+            Хит для семейных праздников
+          </div>
+        </div>
+
+        <!-- Начинка 2 -->
+        <div class="bg-white rounded-3xl game-box p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-3xl">🥜</span>
+              <span class="bg-[#FFF0B8] px-3 py-1 rounded-xl border-2 border-[#2B3A4A] font-mono font-extrabold text-sm">
+                65 BYN/кг
+              </span>
+            </div>
+            <h3 class="font-display font-black text-lg text-[#2B3A4A]">Сникерс</h3>
+            <p class="text-xs sm:text-sm font-semibold text-slate-600 mt-2 leading-relaxed">
+              Насыщенный шоколадный бисквит, тягучая карамель с обжаренным солёным арахисом, шоколадный ганаш и сливочный крем.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t-2 border-dashed border-slate-200 text-xs font-extrabold text-[#D95384]">
+            Выбор №1 среди мужчин и детей
+          </div>
+        </div>
+
+        <!-- Начинка 3 -->
+        <div class="bg-white rounded-3xl game-box p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-3xl">💚</span>
+              <span class="bg-[#FFF0B8] px-3 py-1 rounded-xl border-2 border-[#2B3A4A] font-mono font-extrabold text-sm">
+                75 BYN/кг
+              </span>
+            </div>
+            <h3 class="font-display font-black text-lg text-[#2B3A4A]">Фисташка-малина</h3>
+            <p class="text-xs sm:text-sm font-semibold text-slate-600 mt-2 leading-relaxed">
+              Бисквит на 100% натуральной иранской фисташковой пасте, фисташковый крем-чиз и яркое конфи из цельной малины.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t-2 border-dashed border-slate-200 text-xs font-extrabold text-[#D95384]">
+            Премиум-вкус для свадеб и юбилеев
+          </div>
+        </div>
+
+        <!-- Начинка 4 -->
+        <div class="bg-white rounded-3xl game-box p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-3xl">🥭</span>
+              <span class="bg-[#FFF0B8] px-3 py-1 rounded-xl border-2 border-[#2B3A4A] font-mono font-extrabold text-sm">
+                68 BYN/кг
+              </span>
+            </div>
+            <h3 class="font-display font-black text-lg text-[#2B3A4A]">Манго-маракуйя</h3>
+            <p class="text-xs sm:text-sm font-semibold text-slate-600 mt-2 leading-relaxed">
+              Воздушный ванильный бисквит с бурбонской ванилью, тропический мусс и желе из пюре спелого манго и маракуйи.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t-2 border-dashed border-slate-200 text-xs font-extrabold text-[#D95384]">
+            Лёгкий и освежающий вкус
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. КАК ЗАКАЗАТЬ, ДОСТАВКА ПО МИНСКУ И ФОРМА ОТПРАВКИ ТЗ
+       ===================================================================== -->
+  <section id="delivery" class="py-14 sm:py-20 bg-white border-b-[2.5px] border-[#2B3A4A]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- 3 шага заказа -->
+      <div class="mb-14">
+        <h2 class="font-display font-black text-2xl sm:text-4xl text-[#2B3A4A] mb-8">
+          Как сделать заказ и доставка по Минску
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-[#FFF9FB] rounded-3xl game-box p-6">
+            <div class="w-11 h-11 rounded-2xl bg-bakeryPink border-2 border-[#2B3A4A] font-display font-black text-lg flex items-center justify-center mb-4">
+              01
+            </div>
+            <h3 class="font-display font-black text-lg text-[#2B3A4A]">Заявка за 3–5 дней</h3>
+            <p class="text-sm font-semibold text-slate-600 mt-2 leading-relaxed">
+              Соберите торт на конвейере и отправьте заявку. На срочные заказы (бенто и мини-торты) принимаем бронь за 24 часа.
+            </p>
+          </div>
+
+          <div class="bg-[#FFF9FB] rounded-3xl game-box p-6">
+            <div class="w-11 h-11 rounded-2xl bg-[#FFF0B8] border-2 border-[#2B3A4A] font-display font-black text-lg flex items-center justify-center mb-4">
+              02
+            </div>
+            <h3 class="font-display font-black text-lg text-[#2B3A4A]">Предоплата 30%</h3>
+            <p class="text-sm font-semibold text-slate-600 mt-2 leading-relaxed">
+              Утверждаем финальный дизайн, надпись и детали. После внесения предоплаты 30% дата закрепляется строго за вами.
+            </p>
+          </div>
+
+          <div class="bg-[#FFF9FB] rounded-3xl game-box p-6">
+            <div class="w-11 h-11 rounded-2xl bg-[#8CD3E8] border-2 border-[#2B3A4A] font-display font-black text-lg flex items-center justify-center mb-4">
+              03
+            </div>
+            <h3 class="font-display font-black text-lg text-[#2B3A4A]">Самовывоз или Яндекс-доставка</h3>
+            <p class="text-sm font-semibold text-slate-600 mt-2 leading-relaxed">
+              Самовывоз в Минске (район ст. м. Уручье / Немига) или бережная доставка по городу через Яндекс.Доставку по тарифу такси.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- БЛОК ФИНАЛЬНОГО ОФОРМЛЕНИЯ ЗАКАЗА С ЧЕКОМ С КОНВЕЙЕРА -->
+      <div id="order-section" class="bg-bakeryPinkLight rounded-3xl game-box p-6 sm:p-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <!-- Левая колонка: Контакты клиента (6 колонок) -->
+          <div class="lg:col-span-6 space-y-5">
+            <div>
+              <span class="bg-white px-3 py-1 rounded-full border-2 border-[#2B3A4A] font-display font-extrabold text-xs uppercase">
+                Отправка рецепта мастеру
+              </span>
+              <h3 class="font-display font-black text-2xl sm:text-3xl text-[#2B3A4A] mt-2">
+                Оформить собранный торт
+              </h3>
+              <p class="text-sm font-semibold text-slate-700 mt-1">
+                Укажите ваше имя и дату праздника — все выбранные слои с конвейера автоматически подставятся в сообщение.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="clientName" class="block text-xs font-display font-extrabold uppercase text-[#2B3A4A] mb-1.5">
+                  Ваше имя
+                </label>
+                <input
+                  id="clientName"
+                  type="text"
+                  placeholder="Например: Анна"
+                  class="w-full bg-white border-2 border-[#2B3A4A] rounded-xl px-4 py-3 text-sm font-bold text-[#2B3A4A] outline-none focus:ring-2 focus:ring-[#56C3F2]"
+                />
+              </div>
+
+              <div>
+                <label for="clientDate" class="block text-xs font-display font-extrabold uppercase text-[#2B3A4A] mb-1.5">
+                  Дата праздника
+                </label>
+                <input
+                  id="clientDate"
+                  type="date"
+                  class="w-full bg-white border-2 border-[#2B3A4A] rounded-xl px-4 py-3 text-sm font-bold text-[#2B3A4A] outline-none focus:ring-2 focus:ring-[#56C3F2]"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="clientWishes" class="block text-xs font-display font-extrabold uppercase text-[#2B3A4A] mb-1.5">
+                Надпись на торте или пожелания
+              </label>
+              <input
+                id="clientWishes"
+                type="text"
+                placeholder="Например: «С Днём рождения, Максим!», доставка в Уручье"
+                class="w-full bg-white border-2 border-[#2B3A4A] rounded-xl px-4 py-3 text-sm font-bold text-[#2B3A4A] outline-none focus:ring-2 focus:ring-[#56C3F2]"
+              />
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <a
+                id="finalTelegramLink"
+                href="https://t.me/cakefactory_minsk"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 bg-limeArrow hover:bg-[#7AD132] text-[#2B3A4A] font-display font-black text-sm uppercase tracking-wide py-4 px-5 rounded-2xl game-box text-center transition-transform active:translate-y-0.5"
+              >
+                ✈️ Отправить в Telegram
+              </a>
+
+              <a
+                id="finalViberLink"
+                href="viber://chat?number=%2B375295551234"
+                class="flex-1 bg-[#B59DF5] hover:bg-[#A185F0] text-[#2B3A4A] font-display font-black text-sm uppercase tracking-wide py-4 px-5 rounded-2xl game-box text-center transition-transform active:translate-y-0.5"
+              >
+                💬 Написать в Viber
+              </a>
+            </div>
+          </div>
+
+          <!-- Правая колонка: Кухонный чек заказа (6 колонок) -->
+          <div class="lg:col-span-6 bg-white rounded-3xl game-box p-6 relative">
+            <div class="flex items-center justify-between border-b-2 border-dashed border-slate-300 pb-3 mb-4">
+              <div class="font-mono font-extrabold text-sm text-[#2B3A4A]">
+                🧾 ЧЕК С КОНВЕЙЕРА #042
+              </div>
+              <button
+                id="copyOrderTextBtn"
+                type="button"
+                class="tactile-btn px-3 py-1.5 rounded-xl font-display font-extrabold text-xs cursor-pointer"
+              >
+                📋 Скопировать ТЗ
+              </button>
+            </div>
+
+            <pre
+              id="orderReceiptPreview"
+              class="font-mono text-xs sm:text-sm text-[#2B3A4A] whitespace-pre-wrap leading-relaxed bg-[#F8FAFC] p-4 rounded-2xl border-2 border-slate-200"
+            ></pre>
+
+            <div class="mt-4 flex items-center justify-between text-xs font-extrabold text-slate-500">
+              <span>Оплата при получении или на карту РБ</span>
+              <span class="text-[#D95384]">Отвечаем в течение 15 минут</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. ФУТЕР (FOOTER)
+       ===================================================================== -->
+  <footer class="bg-[#2B3A4A] text-white py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <div class="font-display font-black text-lg text-bakeryPink">
+          CAKE FACTORY • МИНСК
+        </div>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1">
+          Авторские торты и бенто на заказ в Минске. Ежедневно с 09:00 до 21:00.
+        </p>
+        <p class="text-xs text-slate-400 mt-1">
+          Самовывоз: г. Минск, ул. Независимости / ст. м. Уручье • Доставка по всему Минску.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm font-extrabold">
+        <a href="https://t.me/cakefactory_minsk" target="_blank" rel="noopener noreferrer" class="text-[#56C3F2] hover:underline">
+          Telegram
+        </a>
+        <span class="text-slate-500">•</span>
+        <a href="viber://chat?number=%2B375295551234" class="text-[#B59DF5] hover:underline">
+          Viber
+        </a>
+        <span class="text-slate-500">•</span>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="text-bakeryPink hover:underline">
+          Instagram
+        </a>
+        <span class="text-slate-500">•</span>
+        <a href="tel:+375295551234" class="text-limeArrow hover:underline">
+          +375 (29) 555-12-34
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       JAVASCRIPT: ЛОГИКА КОНВЕЙЕРА, WEB AUDIO ЗВУКОВ, SVG-СЛОЁВ И ЗАКАЗА
+       ===================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. СПРАВОЧНИКИ ИНГРЕДИЕНТОВ КОНВЕЙЕРА
+      const SPONGES = {
+        round_vanilla: {
+          label: 'Круглый ванильный',
+          shape: 'round',
+          sideColor: '#E8B674',
+          sideDark: '#C9934E',
+          topColor: '#F7D69E',
+        },
+        square_choco: {
+          label: 'Квадрат шоколадный',
+          shape: 'square',
+          sideColor: '#5C3422',
+          sideDark: '#3D2014',
+          topColor: '#784630',
+        },
+        heart_velvet: {
+          label: 'Сердце «Красный бархат»',
+          shape: 'heart',
+          sideColor: '#B8253E',
+          sideDark: '#871528',
+          topColor: '#D93854',
+        },
+      };
+
+      const CREAMS = {
+        pistachio: {
+          label: 'Фисташка-малина',
+          pricePerKg: 70,
+          creamColor: '#96BD55',
+          fillingColor: '#C91E42',
+        },
+        caramel: {
+          label: 'Карамель-арахис',
+          pricePerKg: 65,
+          creamColor: '#E8A44C',
+          fillingColor: '#B56319',
+        },
+        mango: {
+          label: 'Манго-маракуйя',
+          pricePerKg: 68,
+          creamColor: '#FFD147',
+          fillingColor: '#F27D16',
+        },
+        berry: {
+          label: 'Ягодный крем-чиз',
+          pricePerKg: 65,
+          creamColor: '#FFF7FA',
+          fillingColor: '#D92658',
+        },
+      };
+
+      const GLAZES = {
+        strawberry_glaze: {
+          label: 'Клубничный гляссаж',
+          color: '#F25C93',
+          highlight: '#FFA6C9',
+          naked: false,
+        },
+        dark_ganache: {
+          label: 'Тёмный ганаш',
+          color: '#3D2015',
+          highlight: '#6B3E2B',
+          naked: false,
+        },
+        lemon_cream: {
+          label: 'Лимонно-ванильный крем',
+          color: '#FFE670',
+          highlight: '#FFF8CC',
+          naked: false,
+        },
+        naked: {
+          label: 'Голый торт (без глазури)',
+          color: 'transparent',
+          highlight: 'transparent',
+          naked: true,
+        },
+      };
+
+      const DECORS = {
+        berries: { label: 'Свежие ягоды', price: 15 },
+        spheres: { label: 'Шоколадные сферы', price: 20 },
+        candles: { label: 'Праздничные свечи', price: 5 },
+        minimal: { label: 'Минимализм', price: 0 },
+      };
+
+      const STATION_META = [
+        { title: '1. Форма и бисквит', sub: 'Выберите основу торта' },
+        { title: '2. Крем и начинка', sub: 'Выберите вкус прослойки' },
+        { title: '3. Глазурь и покрытие', sub: 'Выберите верхний слой' },
+        { title: '4. Декор и вес', sub: 'Украшение и размер торта' },
+        { title: '5. Финиш на синей звезде!', sub: 'Торт готов к заказу' },
+      ];
+
+      // Текущее состояние торта
+      const state = {
+        step: 0, // 0..4 (4 = синяя звезда)
+        sponge: 'round_vanilla',
+        cream: 'pistachio',
+        glaze: 'strawberry_glaze',
+        decor: 'berries',
+        weight: 2,
+        soundEnabled: true,
+      };
+
+      // 2. WEB AUDIO API — РЕТРО-ЗВУКИ КОНВЕЙЕРА (БЕЗ ВНЕШНИХ ФАЙЛОВ)
+      let audioCtx = null;
+
+      function getAudioContext() {
+        if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      }
+
+      function playSound(type) {
+        if (!state.soundEnabled) return;
+        const ctx = getAudioContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+
+        if (type === 'pop') {
+          // Мягкий «пук/хлопок» при падении слоя
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.exponentialRampToValueAtTime(520, now + 0.12);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        } else if (type === 'belt') {
+          // Короткое жужжание конвейерной ленты
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(110, now);
+          osc.frequency.linearRampToValueAtTime(145, now + 0.25);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        } else if (type === 'chime') {
+          // Победный аккорд на синей звезде
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+            gain.gain.setValueAtTime(0.11, now + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.38);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.08);
+            osc.stop(now + idx * 0.08 + 0.4);
+          });
+        }
+      }
+
+      // Кнопка звука
+      const soundToggleBtn = document.getElementById('soundToggleBtn');
+      const soundIcon = document.getElementById('soundIcon');
+      const soundLabel = document.getElementById('soundLabel');
+
+      soundToggleBtn.addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        soundIcon.textContent = state.soundEnabled ? '🔊' : '🔇';
+        soundLabel.textContent = state.soundEnabled ? 'Звук ВКЛ' : 'Звук ВЫКЛ';
+        if (state.soundEnabled) playSound('pop');
+      });
+
+      // 3. ОТРИСОВКА SVG-СЛОЁВ ТОРТА С АНИМАЦИЕЙ ПАДЕНИЯ
+      const svgSponge = document.getElementById('svgLayerSponge');
+      const svgCream = document.getElementById('svgLayerCream');
+      const svgGlaze = document.getElementById('svgLayerGlaze');
+      const svgDecor = document.getElementById('svgLayerDecor');
+
+      function triggerAnimation(el, className) {
+        el.classList.remove(className);
+        void el.offsetWidth;
+        el.classList.add(className);
+      }
+
+      function renderCakeLayers(animateLayer = 'all') {
+        const sp = SPONGES[state.sponge];
+        const cr = CREAMS[state.cream];
+        const gl = GLAZES[state.glaze];
+
+        // --- 1. НИЖНИЙ КОРЖ ---
+        if (sp.shape === 'square') {
+          svgSponge.innerHTML = `
+            <polygon points="48,136 110,152 110,174 48,158" fill="${sp.sideDark}" stroke="#2B3A4A" stroke-width="2" stroke-linejoin="round"/>
+            <polygon points="172,136 110,152 110,174 172,158" fill="${sp.sideColor}" stroke="#2B3A4A" stroke-width="2" stroke-linejoin="round"/>
+            <polygon points="110,122 172,136 110,152 48,136" fill="${sp.topColor}" stroke="#2B3A4A" stroke-width="2" stroke-linejoin="round"/>
+          `;
+        } else if (sp.shape === 'heart') {
+          svgSponge.innerHTML = `
+            <path d="M52,136 L52,158 C52,171 110,177 110,177 C110,177 168,171 168,158 L168,136 Z" fill="${sp.sideColor}" stroke="#2B3A4A" stroke-width="2"/>
+            <path d="M110,152 C85,147 52,143 52,132 C52,121 76,118 96,126 C103,129 108,132 110,134 C112,132 117,129 124,126 C144,118 168,121 168,132 C168,143 135,147 110,152 Z" fill="${sp.topColor}" stroke="#2B3A4A" stroke-width="2"/>
+          `;
+        } else {
+          // Круглый
+          svgSponge.innerHTML = `
+            <path d="M50,136 L50,158 A60,13 0 0,0 170,158 L170,136 Z" fill="${sp.sideColor}" stroke="#2B3A4A" stroke-width="2"/>
+            <ellipse cx="110" cy="136" rx="60" ry="13" fill="${sp.topColor}" stroke="#2B3A4A" stroke-width="2"/>
+          `;
+        }
+
+        // --- 2. КРЕМ И НАЧИНКА ---
+        if (sp.shape === 'square') {
+          svgCream.innerHTML = `
+            <polygon points="50,123 110,139 110,151 50,135" fill="${cr.creamColor}" stroke="#2B3A4A" stroke-width="2" stroke-linejoin="round"/>
+            <polygon points="170,123 110,139 110,151 170,135" fill="${cr.fillingColor}" stroke="#2B3A4A" stroke-width="2" stroke-linejoin="round"/>
+            <polygon points="110,110 170,123 110,139 50,123" fill="${cr.creamColor}" stroke="#2B3A4A" stroke-width="2" stroke-linejoin="round"/>
+          `;
+        } else {
+          svgCream.innerHTML = `
+            <path d="M51,122 L51,134 A59,12 0 0,0 169,134 L169,122 Z" fill="${cr.creamColor}" stroke="#2B3A4A" stroke-width="2"/>
+            <path d="M52,127 Q80,136 110,131 T168,127" fill="none" stroke="${cr.fillingColor}" stroke-width="4.5" stroke-linecap="round"/>
+            <ellipse cx="110" cy="122" rx="59" ry="12" fill="${cr.creamColor}" stroke="#2B3A4A" stroke-width="2"/>
+          `;
+        }
+
+        // --- 3. ВЕРХНИЙ КОРЖ + СТЕКАЮЩАЯ ГЛАЗУРЬ ---
+        let upperSpongeMarkup = '';
+        let glazeMarkup = '';
+
+        if (sp.shape === 'square') {
+          upperSpongeMarkup = `
+            <polygon points="48,98 110,114 110,135 48,119" fill="${sp.sideDark}" stroke="#2B3A4A" stroke-width="2" stroke-linejoin="round"/>
+            <polygon points="172,98 110,114 110,135 172,119" fill="${sp.sideColor}" stroke="#2B3A4A" stroke-width="2" stroke-linejoin="round"/>
+            <polygon points="110,84 172,98 110,114 48,98" fill="${sp.topColor}" stroke="#2B3A4A" stroke-width="2" stroke-linejoin="round"/>
+          `;
+          if (!gl.naked) {
+            glazeMarkup = `
+              <g class="animate-glaze">
+                <polygon points="110,83 173,97 110,113 47,97" fill="${gl.color}" stroke="#2B3A4A" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M47,97 L47,111 C53,115 58,105 65,108 C72,111 74,122 81,122 C88,122 90,111 98,113 L110,116 L124,112 C131,110 133,123 140,123 C147,123 149,109 156,107 C163,105 167,113 173,109 L173,97 L110,113 Z" fill="${gl.color}" stroke="#2B3A4A" stroke-width="2" stroke-linejoin="round"/>
+              </g>
+            `;
+          }
+        } else {
+          upperSpongeMarkup = `
+            <path d="M50,96 L50,120 A60,13 0 0,0 170,120 L170,96 Z" fill="${sp.sideColor}" stroke="#2B3A4A" stroke-width="2"/>
+            <ellipse cx="110" cy="96" rx="60" ry="13" fill="${sp.topColor}" stroke="#2B3A4A" stroke-width="2"/>
+          `;
+          if (!gl.naked) {
+            glazeMarkup = `
+              <g class="animate-glaze">
+                <ellipse cx="110" cy="95" rx="61" ry="13" fill="${gl.color}" stroke="#2B3A4A" stroke-width="2"/>
+                <path d="M49,95 C49,106 53,114 58,114 C63,114 63,105 70,106 C77,107 76,124 83,124 C90,124 90,108 99,109 C108,110 108,119 114,119 C120,119 121,109 131,108 C141,107 140,126 147,126 C154,126 153,106 161,105 C166,104 167,112 171,112 L171,95 A61,13 0 0,1 49,95 Z" fill="${gl.color}" stroke="#2B3A4A" stroke-width="2"/>
+                <path d="M72,91 Q110,84 148,91" fill="none" stroke="${gl.highlight}" stroke-width="3" stroke-linecap="round"/>
+              </g>
+            `;
+          }
+        }
+        svgGlaze.innerHTML = upperSpongeMarkup + glazeMarkup;
+
+        // --- 4. ДЕКОР СВЕРХУ ---
+        if (state.decor === 'berries') {
+          svgDecor.innerHTML = `
+            <g>
+              <path d="M88,88 C76,76 66,80 68,88 C75,91 83,91 88,88 Z" fill="#4E9645" stroke="#2B3A4A" stroke-width="1.5"/>
+              <path d="M132,88 C144,76 154,80 152,88 C145,91 137,91 132,88 Z" fill="#4E9645" stroke="#2B3A4A" stroke-width="1.5"/>
+              <circle cx="84" cy="91" r="7.5" fill="#2D3B5E" stroke="#2B3A4A" stroke-width="1.8"/>
+              <circle cx="136" cy="91" r="7.5" fill="#2D3B5E" stroke="#2B3A4A" stroke-width="1.8"/>
+              <circle cx="99" cy="87" r="9.5" fill="#D92648" stroke="#2B3A4A" stroke-width="1.8"/>
+              <circle cx="121" cy="87" r="9.5" fill="#D92648" stroke="#2B3A4A" stroke-width="1.8"/>
+              <circle cx="110" cy="80" r="10" fill="#B8183B" stroke="#2B3A4A" stroke-width="1.8"/>
+              <circle cx="107" cy="77" r="2.2" fill="#FFFFFF" opacity="0.7"/>
+            </g>
+          `;
+        } else if (state.decor === 'spheres') {
+          svgDecor.innerHTML = `
+            <g>
+              <circle cx="85" cy="90" r="9" fill="#FFF0B8" stroke="#2B3A4A" stroke-width="1.8"/>
+              <circle cx="135" cy="90" r="8" fill="#F25C93" stroke="#2B3A4A" stroke-width="1.8"/>
+              <circle cx="104" cy="83" r="13" fill="#5C3422" stroke="#2B3A4A" stroke-width="2"/>
+              <circle cx="100" cy="79" r="3" fill="#FFFFFF" opacity="0.5"/>
+              <circle cx="122" cy="86" r="10.5" fill="#D4943A" stroke="#2B3A4A" stroke-width="1.8"/>
+              <circle cx="119" cy="83" r="2.2" fill="#FFFFFF" opacity="0.6"/>
+            </g>
+          `;
+        } else if (state.decor === 'candles') {
+          svgDecor.innerHTML = `
+            <g>
+              <!-- Свеча 1 -->
+              <rect x="86" y="64" width="7" height="26" rx="2" fill="#56C3F2" stroke="#2B3A4A" stroke-width="1.8"/>
+              <path d="M89.5,51 C85,57 86,62 89.5,62 C93,62 94,57 89.5,51 Z" fill="#FFB800" stroke="#2B3A4A" stroke-width="1.4"/>
+              <!-- Свеча 2 (центральная) -->
+              <rect x="106.5" y="58" width="7" height="30" rx="2" fill="#F25C93" stroke="#2B3A4A" stroke-width="1.8"/>
+              <path d="M110,44 C105.5,51 106.5,56 110,56 C113.5,56 114.5,51 110,44 Z" fill="#FFB800" stroke="#2B3A4A" stroke-width="1.4"/>
+              <!-- Свеча 3 -->
+              <rect x="127" y="64" width="7" height="26" rx="2" fill="#8CE043" stroke="#2B3A4A" stroke-width="1.8"/>
+              <path d="M130.5,51 C126,57 127,62 130.5,62 C134,62 135,57 130.5,51 Z" fill="#FFB800" stroke="#2B3A4A" stroke-width="1.4"/>
+            </g>
+          `;
+        } else {
+          // Минимализм — золотой листик и мазок крема
+          svgDecor.innerHTML = `
+            <g>
+              <path d="M88,92 Q110,85 132,92" fill="none" stroke="#FFF0B8" stroke-width="4" stroke-linecap="round"/>
+              <polygon points="110,81 118,88 110,94 102,88" fill="#FFD147" stroke="#2B3A4A" stroke-width="1.6"/>
+            </g>
+          `;
+        }
+
+        // Запускаем анимацию падения конкретного слоя
+        if (animateLayer === 0 || animateLayer === 'all') triggerAnimation(svgSponge, 'animate-drop');
+        if (animateLayer === 1 || animateLayer === 'all') triggerAnimation(svgCream, 'animate-drop');
+        if (animateLayer === 2 || animateLayer === 'all') triggerAnimation(svgGlaze, 'animate-drop');
+        if (animateLayer === 3 || animateLayer === 'all') triggerAnimation(svgDecor, 'animate-drop');
+      }
+
+      // 4. ДВИЖЕНИЕ КАРЕТКИ ПО КОНВЕЙЕРУ + АДАПТИВ МОБИЛКИ / ДЕСКТОПА
+      const cakeCarriage = document.getElementById('cakeCarriage');
+      const conveyorBelt = document.getElementById('conveyorBelt');
+      const finishSparkles = document.getElementById('finishSparkles');
+      const mobileSliderTrack = document.getElementById('mobileSliderTrack');
+      const mobileOverheadDispenser = document.getElementById('mobileOverheadDispenser');
+      const mobileDispenserLabel = document.getElementById('mobileDispenserLabel');
+      const mobileDispenserSub = document.getElementById('mobileDispenserSub');
+      const mobStepDots = document.querySelectorAll('.mob-step-dot');
+
+      // Позиции на десктопе (5 колонок: 10%, 30%, 50%, 70%, 91% на синей звезде)
+      const DESKTOP_POSITIONS = ['11%', '31%', '50%', '69%', '90%'];
+
+      function moveToStep(newStep, direction = 'right') {
+        const clamped = Math.max(0, Math.min(4, newStep));
+        const prevStep = state.step;
+        state.step = clamped;
+
+        const isDesktop = window.innerWidth >= 860;
+
+        // Анимация резиновой ленты при смене позиции
+        if (prevStep !== clamped) {
+          conveyorBelt.classList.remove('belt-running-right', 'belt-running-left');
+          conveyorBelt.classList.add(direction === 'left' ? 'belt-running-left' : 'belt-running-right');
+          playSound('belt');
+          setTimeout(() => {
+            conveyorBelt.classList.remove('belt-running-right', 'belt-running-left');
+          }, 480);
+        }
+
+        // Позиционирование торта на ленте
+        if (isDesktop) {
+          cakeCarriage.style.left = DESKTOP_POSITIONS[clamped];
+          // Пульсация активного верхнего дозатора
+          for (let i = 0; i < 4; i++) {
+            const disp = document.getElementById(`deskDisp${i}`);
+            if (disp) {
+              disp.style.transform = i === clamped ? 'translateY(6px) scale(1.04)' : 'translateY(0) scale(1)';
+              if (i === clamped) {
+                triggerAnimation(disp, 'nozzle-firing');
+              }
+            }
+          }
+        } else {
+          // На мобилке торт стоит по центру, а верхний автомат выезжает с потолка и нижний слайдер листается
+          cakeCarriage.style.left = '50%';
+          mobileSliderTrack.style.transform = `translateX(-${clamped * 20}%)`;
+
+          // Анимация выдвижения верхнего автомата с потолка
+          mobileOverheadDispenser.classList.remove('is-extended');
+          mobileOverheadDispenser.classList.add('is-retracted');
+
+          setTimeout(() => {
+            if (clamped < 4) {
+              mobileDispenserLabel.textContent = STATION_META[clamped].title;
+              mobileDispenserSub.textContent = STATION_META[clamped].sub;
+              mobileOverheadDispenser.classList.remove('is-retracted');
+              mobileOverheadDispenser.classList.add('is-extended');
+            }
+          }, 220);
+
+          // Подсветка мобильных табов шагов
+          mobStepDots.forEach((dot, idx) => {
+            if (idx === clamped) {
+              dot.classList.add('bg-limeArrow');
+              dot.classList.remove('bg-white/80', 'bg-[#56C3F2]');
+            } else if (idx === 4) {
+              dot.classList.add('bg-[#56C3F2]');
+              dot.classList.remove('bg-limeArrow', 'bg-white/80');
+            } else {
+              dot.classList.add('bg-white/80');
+              dot.classList.remove('bg-limeArrow', 'bg-[#56C3F2]');
+            }
+          });
+        }
+
+        // Заголовок активной станции и бейдж шага
+        document.getElementById('activeStationTitle').textContent = STATION_META[clamped].title;
+        document.getElementById('monitorStepBadge').textContent = `ШАГ ${clamped + 1} / 5`;
+
+        // Финиш на синей звезде (шаг 4)
+        if (clamped === 4) {
+          finishSparkles.classList.remove('hidden');
+          playSound('chime');
+        } else {
+          finishSparkles.classList.add('hidden');
+        }
+      }
+
+      // 5. ПЕРЕСЧЁТ ЦЕНЫ, МОНИТОРА И ЧЕКА ЗАКАЗА
+      const clientNameInput = document.getElementById('clientName');
+      const clientDateInput = document.getElementById('clientDate');
+      const clientWishesInput = document.getElementById('clientWishes');
+
+      // Дата по умолчанию: +4 дня
+      const defDate = new Date();
+      defDate.setDate(defDate.getDate() + 4);
+      clientDateInput.value = defDate.toISOString().split('T')[0];
+
+      function formatDateRu(iso) {
+        if (!iso) return 'не указана';
+        const [y, m, d] = iso.split('-');
+        return `${d}.${m}.${y}`;
+      }
+
+      function updateOrderSummary() {
+        const sp = SPONGES[state.sponge];
+        const cr = CREAMS[state.cream];
+        const gl = GLAZES[state.glaze];
+        const dc = DECORS[state.decor];
+
+        const totalPrice = Math.round(state.weight * cr.pricePerKg + dc.price);
+
+        // Обновляем монитор слева
+        document.getElementById('monSponge').textContent = sp.label;
+        document.getElementById('monCream').textContent = cr.label;
+        document.getElementById('monGlaze').textContent = gl.label;
+        document.getElementById('monDecor').textContent = `${dc.label} (${state.weight} кг)`;
+
+        // Обновляем LED-табло справа
+        document.getElementById('ledWeight').textContent = state.weight.toFixed(1);
+        document.getElementById('ledPrice').textContent = totalPrice;
+
+        // Строки чека под конвейером
+        const shortLine = `${sp.label} • ${cr.label} • ${gl.label} • ${dc.label} • ${state.weight.toFixed(1)} кг — ${totalPrice} BYN`;
+        document.getElementById('desktopReceiptLine').textContent = shortLine;
+        document.getElementById('mobileSummaryText').textContent = `Вес: ${state.weight.toFixed(1)} кг • Итого: ${totalPrice} BYN`;
+
+        // Полный текст чека для мессенджеров
+        const namePart = clientNameInput.value.trim() ? `Имя: ${clientNameInput.value.trim()}\n` : '';
+        const wishesPart = clientWishesInput.value.trim() ? clientWishesInput.value.trim() : 'Без дополнительных пожеланий';
+
+        const receiptText =
+          `Здравствуйте! Собрал(а) торт на конвейере CAKE FACTORY (Минск):\n` +
+          `${namePart}` +
+          `• Корж и форма: ${sp.label}\n` +
+          `• Крем и начинка: ${cr.label} (${cr.pricePerKg} BYN/кг)\n` +
+          `• Покрытие: ${gl.label}\n` +
+          `• Декор: ${dc.label}\n` +
+          `• Вес торта: ${state.weight.toFixed(1)} кг\n` +
+          `• Дата праздника: ${formatDateRu(clientDateInput.value)}\n` +
+          `• Пожелания: ${wishesPart}\n` +
+          `• Предварительная стоимость: ${totalPrice} BYN`;
+
+        document.getElementById('orderReceiptPreview').textContent = receiptText;
+
+        const encoded = encodeURIComponent(receiptText);
+        document.getElementById('finalTelegramLink').href = `https://t.me/cakefactory_minsk?text=${encoded}`;
+        document.getElementById('finalViberLink').href = `viber://forward?text=${encoded}`;
+      }
+
+      // Подсветка активных кнопок во всех панелях (десктоп + мобилка)
+      function syncActiveButtons() {
+        document.querySelectorAll('[data-step]').forEach((btn) => {
+          const stepIdx = parseInt(btn.dataset.step, 10);
+          const val = btn.dataset.val;
+          const isMatch =
+            (stepIdx === 0 && val === state.sponge) ||
+            (stepIdx === 1 && val === state.cream) ||
+            (stepIdx === 2 && val === state.glaze) ||
+            (stepIdx === 3 && val === state.decor);
+          btn.classList.toggle('is-selected', isMatch);
+        });
+
+        document.querySelectorAll('.weight-btn').forEach((btn) => {
+          const w = parseFloat(btn.dataset.weight);
+          btn.classList.toggle('is-selected', w === state.weight);
+        });
+      }
+
+      // 6. ОБРАБОТЧИКИ КЛИКОВ ПО СТАНЦИЯМ КОНВЕЙЕРА
+      document.querySelectorAll('[data-step]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const stepIdx = parseInt(btn.dataset.step, 10);
+          const val = btn.dataset.val;
+
+          if (stepIdx === 0) state.sponge = val;
+          if (stepIdx === 1) state.cream = val;
+          if (stepIdx === 2) state.glaze = val;
+          if (stepIdx === 3) state.decor = val;
+
+          syncActiveButtons();
+          renderCakeLayers(stepIdx);
+          playSound('pop');
+          updateOrderSummary();
+
+          const isMobile = window.innerWidth < 860;
+          if (isMobile) {
+            // На мобилке после выбора ингредиента на шагах 0..2 плавно листаем к следующему автомату
+            if (stepIdx < 3) {
+              setTimeout(() => {
+                moveToStep(stepIdx + 1, 'right');
+              }, 480);
+            } else {
+              moveToStep(3, 'right');
+            }
+          } else {
+            // На десктопе подъезжаем под нужный дозатор
+            moveToStep(stepIdx, stepIdx >= state.step ? 'right' : 'left');
+          }
+        });
+      });
+
+      // Выбор веса
+      document.querySelectorAll('.weight-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.weight = parseFloat(btn.dataset.weight);
+          syncActiveButtons();
+          playSound('pop');
+          updateOrderSummary();
+
+          if (window.innerWidth < 860) {
+            setTimeout(() => {
+              moveToStep(4, 'right');
+            }, 350);
+          }
+        });
+      });
+
+      // Мобильные табы шагов
+      mobStepDots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const targetStep = parseInt(dot.dataset.mobTab, 10);
+          moveToStep(targetStep, targetStep >= state.step ? 'right' : 'left');
+        });
+      });
+
+      // Зелёные стрелки движения конвейерной ленты
+      document.getElementById('beltPrevBtn').addEventListener('click', () => {
+        moveToStep(state.step - 1, 'left');
+      });
+
+      document.getElementById('beltNextBtn').addEventListener('click', () => {
+        moveToStep(state.step + 1, 'right');
+      });
+
+      // Финиш на синей звезде
+      document.getElementById('starFinishPad').addEventListener('click', () => {
+        moveToStep(4, 'right');
+      });
+      document.getElementById('finishCakeBtnDesktop').addEventListener('click', () => {
+        moveToStep(4, 'right');
+      });
+
+      // Сброс торта (фиолетовая корзина)
+      function resetConveyor() {
+        state.sponge = 'round_vanilla';
+        state.cream = 'pistachio';
+        state.glaze = 'strawberry_glaze';
+        state.decor = 'berries';
+        state.weight = 2;
+        syncActiveButtons();
+        renderCakeLayers('all');
+        updateOrderSummary();
+        moveToStep(0, 'left');
+        showToast('Конвейер сброшен', 'Начните сборку торта заново со Станции 1.');
+      }
+
+      document.getElementById('resetCakeBtnDesktop').addEventListener('click', resetConveyor);
+      document.getElementById('resetCakeBtnMobile').addEventListener('click', resetConveyor);
+
+      // 7. ПОРТФОЛИО: ФИЛЬТРЫ И ЗАГРУЗКА ПРЕСЕТА В КОНВЕЙЕР
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const portfolioCards = document.querySelectorAll('.portfolio-card');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.dataset.filter;
+          filterBtns.forEach((b) => b.classList.remove('is-selected'));
+          btn.classList.add('is-selected');
+
+          portfolioCards.forEach((card) => {
+            if (cat === 'all' || card.dataset.category === cat) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      document.querySelectorAll('.load-preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          try {
+            const preset = JSON.parse(btn.dataset.preset);
+            state.sponge = preset.sponge;
+            state.cream = preset.cream;
+            state.glaze = preset.glaze;
+            state.decor = preset.decor;
+            state.weight = preset.weight;
+
+            syncActiveButtons();
+            renderCakeLayers('all');
+            updateOrderSummary();
+            moveToStep(4, 'right');
+
+            document.getElementById('conveyor-section').scrollIntoView({ behavior: 'smooth' });
+            showToast('Рецепт загружен на конвейер!', 'Можете изменить вес или любые слои по своему вкусу.');
+          } catch (e) {
+            console.error(e);
+          }
+        });
+      });
+
+      // 8. ОБНОВЛЕНИЕ ЧЕКА ПРИ ВВОДЕ ДАННЫХ КЛИЕНТА И КОПИРОВАНИЕ ТЗ
+      [clientNameInput, clientDateInput, clientWishesInput].forEach((input) => {
+        input.addEventListener('input', updateOrderSummary);
+      });
+
+      const toastEl = document.getElementById('toast');
+      const toastTitle = document.getElementById('toastTitle');
+      const toastDesc = document.getElementById('toastDesc');
+      let toastTimer = null;
+
+      function showToast(title, desc) {
+        toastTitle.textContent = title;
+        toastDesc.textContent = desc;
+        toastEl.classList.remove('translate-y-28', 'opacity-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('translate-y-28', 'opacity-0');
+        }, 3800);
+      }
+
+      document.getElementById('copyOrderTextBtn').addEventListener('click', () => {
+        const tempArea = document.createElement('textarea');
+        tempArea.value = document.getElementById('orderReceiptPreview').textContent;
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        try {
+          document.execCommand('copy');
+          showToast('ТЗ скопировано!', 'Вставьте текст в чат с кондитером в Telegram или Viber.');
+        } catch (err) {
+          showToast('Ошибка копирования', 'Выделите текст чека вручную.');
+        }
+        document.body.removeChild(tempArea);
+      });
+
+      // Пересчёт позиции при изменении ширины окна
+      window.addEventListener('resize', () => {
+        moveToStep(state.step, 'right');
+      });
+
+      // Стартовая инициализация
+      syncActiveButtons();
+      renderCakeLayers('all');
+      updateOrderSummary();
+      moveToStep(0, 'right');
+    });
+  </script>
+</body>
+</html>
